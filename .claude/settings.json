@@ -1,0 +1,79 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Bash|PowerShell|mcp__.*take_screenshot",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/root-guard.mjs\"",
+            "timeout": 5,
+            "statusMessage": "Projectroot bewaken (tmp/)"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/claude-md-budget.mjs\"",
+            "timeout": 5,
+            "statusMessage": "CLAUDE.md-budget bewaken"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/shell-guard.mjs\"",
+            "timeout": 5,
+            "statusMessage": "Shell-valkuilen controleren"
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/log-delegation.mjs\"",
+            "timeout": 5,
+            "statusMessage": "Delegatie loggen"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/uitgaand-poort.mjs\"",
+            "timeout": 5,
+            "statusMessage": "Uitgaande acties controleren"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/routing-nudge.mjs\"",
+            "timeout": 5,
+            "statusMessage": "Werkafspraken en routing"
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/root-sweep.mjs\"",
+            "timeout": 5,
+            "statusMessage": "Zwerfbestanden in de root zoeken"
+          }
+        ]
+      }
+    ]
+  }
+}

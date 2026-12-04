@@ -6,3 +6,7 @@ __pycache__/
 node_modules/
 .claude/settings.local.json
 audits/
+tmp/*
+!tmp/README.md
+.claude/state/
+inbox/

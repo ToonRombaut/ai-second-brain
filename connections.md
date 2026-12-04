@@ -1,17 +1,31 @@
 # Connections
 
-Registry of every system your AIOS can reach. Filled by `/onboard` from Q4-Q7 answers; expanded over time as you wire new tools. `/audit` checks this file for domain coverage and freshness.
+Register van elk systeem dat je AIOS kan bereiken. `/onboard` vult het in uit je antwoorden op vraag 4 tot 7 en zet precies één rij op "gekoppeld, leesproef geslaagd" na een echte lezende proef. Daarna werk je het zelf bij, telkens als je iets koppelt of opnieuw controleert. `/audit` leest dit bestand om te zien welke domeinen bereikbaar zijn en hoe vers dat bewijs is.
 
-| # | Domain | Tool | Mechanism | Auth | Last checked |
+| Domein | Tool | Koppeling | Status | Leesproef | Laatst gecontroleerd |
 |---|---|---|---|---|---|
-| 1 | Revenue / Financials | _filled by /onboard_ | not yet connected | — | — |
-| 2 | Customer interactions | _filled by /onboard_ | not yet connected | — | — |
-| 3 | Calendar | _filled by /onboard_ | not yet connected | — | — |
-| 4 | Communication | _filled by /onboard_ | not yet connected | — | — |
-| 5 | Project / task tracking | _filled by /onboard_ | not yet connected | — | — |
-| 6 | Meeting intelligence | _filled by /onboard_ | not yet connected | — | — |
-| 7 | Knowledge / files | _filled by /onboard_ | not yet connected | — | — |
+| Omzet | _in te vullen door /onboard_ | | gevraagd, niet gekoppeld | | |
+| Mail | _in te vullen door /onboard_ | | gevraagd, niet gekoppeld | | |
+| Agenda | _in te vullen door /onboard_ | | gevraagd, niet gekoppeld | | |
+| Chat | _in te vullen door /onboard_ | | gevraagd, niet gekoppeld | | |
+| Taken | _in te vullen door /onboard_ | | gevraagd, niet gekoppeld | | |
+| Meetings | _in te vullen door /onboard_ | | gevraagd, niet gekoppeld | | |
+| Documenten | _in te vullen door /onboard_ | | gevraagd, niet gekoppeld | | |
 
-**Mechanism options:** `mcp` (MCP server), `script` (Python/Bash hitting an API, in `scripts/`), `export` (CSV/JSON dump pipeline), `key+ref` (`.env` key + `references/{tool}-api.md` guide), `not yet connected`.
+## Hoe je dit bestand leest
 
-When you wire a new tool, also save `references/{tool}-api.md` capturing endpoints, auth flow, and common queries — researched-once-saved-forever.
+- **Koppeling**: het type route (MCP-server, connector, API met sleutel in `.env`, export, lokale map).
+- **Status**: `gevraagd, niet gekoppeld` of `gekoppeld, leesproef geslaagd`. Een koppeling zonder geslaagde leesproef is niet gekoppeld.
+- **Leesproef**: wat je las om het te bewijzen (bv. "afspraken van morgen opgehaald").
+- **Laatst gecontroleerd**: de datum van de laatste geslaagde proef. Een datum zonder proef telt niet.
+- Een domein dat je niet nodig hebt, krijgt "geen" met een reden in de kolom Koppeling.
+
+Een sleutel staat nooit in dit bestand. Hij staat in `.env`; hier staat hooguit de naam van de variabele.
+
+Zodra een koppeling werkt, bewaar je eindpunten, authenticatie en veelgebruikte vragen in `references/<tool>-api.md` en zet je een rij in `references/INDEX.md`.
+
+## Voor later
+
+Koppelingen die twee keer mislukten of die je bewust uitstelde, met waar het vastliep en wat je kunt proberen.
+
+- _Nog niets._

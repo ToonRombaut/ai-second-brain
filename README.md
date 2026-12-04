@@ -1,145 +1,81 @@
-# AIS-OS — AI Operating System starter kit for Claude Code
+# AIOS-starterkit: je persoonlijke AI-besturingssysteem in Claude Code
 
-A free, MIT-licensed starter kit that turns Claude Code into your personal **AI Operating System (AIOS)**. Audience: anyone building automations — solopreneurs, small business operators, managers, creators, AI consultants. Pairs with a companion masterclass video.
+Een gratis, open startskelet dat Claude Code omzet in een persoonlijk **AI-besturingssysteem (AIOS)**: een assistent die weet wie je bent, waaraan je werkt, hoe je klinkt en waar je gegevens staan. Je hoeft er niet technisch voor te zijn. Je beantwoordt zeven vragen, koppelt één echte tool en stelt daarna dagelijks vragen aan een assistent die je context kent.
 
-The kit personalizes itself to you via an `/onboard` interview, then gives you two recurring thinking skills (`/audit`, `/level-up`) to keep building leverage week over week.
+De kit is geschreven in het Nederlands, met Vlaamse KMO's als eerste doelgroep, maar werkt voor elke ondernemer, zaakvoerder of zelfstandige: bouw, diensten, handel, advies, noem maar op. Hij is niet gebonden aan één sector.
 
----
+**Herkomst.** Deze kit bouwt op **AIS-OS** van Nate Herk (MIT-licentie, © 2026 Nate Herk): het idee, de Four Cs, de Three Ms en de basis van `/onboard`, `/audit` en `/level-up`. Wat hier bij is gekomen, staat in [NOTICE](NOTICE). Gebruik wat je wilt, maar herverpak het niet als je eigen werk.
 
-## The litmus test
+## Voor wie
 
-> **"While you're not at your desk, your AIS-OS observes one real-world event and produces an output that's faster and more accurate than what you'd produce yourself."**
+- Voor eigenaars en zaakvoerders die Claude Code willen gebruiken als vaste denkpartner, niet als zoekmachine.
+- Voor mensen die elke dag dezelfde context opnieuw moeten uitleggen en dat beu zijn.
+- Niet voor wie een kant-en-klare automatisatie voor één proces zoekt. De kit leert je zelf bouwen, één automatisatie per week.
 
-Every design decision in this kit rolls up to that test. If a layer, skill, or template doesn't contribute to it, it doesn't ship.
+## Installatie
 
----
+1. **Installeer Claude Code** volgens de officiële documentatie van Anthropic. Voor de hooks in de kit heb je ook Node.js nodig.
+2. **Download de kit**: kies op GitHub voor "Download ZIP" en pak uit in een map naar keuze, of kloon de repository met `git clone`. Er is geen update-mechanisme: je kopie is van jou.
+3. **Open Claude Code in die map.**
+4. **Typ `/onboard`.** Je beantwoordt zeven vragen (ongeveer 15 minuten), `/onboard` bouwt je eerste bestanden en je koppelt één tool aan, standaard je mail.
+5. **Vraag: "waar focus ik deze week op?"** Je krijgt een antwoord uit je eigen agenda, mail of taken.
 
-## How you'll know it's working
+Daarna gebruik je het elke dag. Op dag 7 draai je `/audit`, op dag 14 je eerste `/level-up`, en vanaf dan elke week.
 
-Three felt **success indicators** tell you the AIOS is actually changing how you work. Not KPIs — there's no objective metric. These are lived experiences that show up in your week.
+## Wat erbij zit
 
-**1. Team-reaches-out:**
-
-> *"A teammate messages you with a question. You realize your AIOS would answer it better, faster, and with exact sources — even if you were awake and free. So you ask your AIOS too. That's the moment you stop being a bottleneck for your own knowledge."*
-
-**2. Context-switching reduction:**
-
-> *"You stop opening new tabs. You stop launching the desktop app. When something new lands, your first move is to ask the AIOS, not to open six things. The default surface for thought work shifts. Silent. Compounding."*
-
-**3. Knowledge-leaves-your-head:**
-
-> *"You stop trying to remember business facts. You don't rehearse what you decided last quarter or what your customer said in that meeting. You trust the retrieval. The AIOS holds the truth, you hold the questions."*
-
-**Personal foundation → company AI-readiness.** Once these indicators show up for one person, the same data architecture powers everything else. Custom dashboards on the data you already collect. Automations on top of the connections you already wired. Team rollout where everyone has theirs. *A company where every operator runs a personal AIOS is a company that's actually AI-ready.*
-
-The kit teaches personal AIOS first. Everything scales from there.
-
----
-
-## Two frameworks
-
-The kit teaches two complementary frameworks. **3Ms first, Four Cs second.** Without the brain rewire, the architecture is just a folder structure.
-
-### The 3Ms — operator brain (how you think)
-
-| M | One-liner |
+| Onderdeel | Wat het doet |
 |---|---|
-| **Mindset** | Default Shift, Function Breakdown, Curiosity Rule. *To what extent can AI be leveraged here?* |
-| **Method** | Find Constraint → EAD (Eliminate, Automate, Delegate) → Map Process → Pick Autonomy Level → Tie to KPI. |
-| **Machine** | Lego Principle, Validation Chain, Bike Method, Intern Rule, Kill Switch. *Boring is beautiful. Workflows beat agents.* |
+| `CLAUDE.md` | De handleiding van je AIOS. `/onboard` vult het bovenste deel in; het deel "Werkwijze" bevat de vaste spelregels. |
+| `/onboard` | Interview van zeven vragen, scaffold van je eerste bestanden en één echte koppeling met leesproef. |
+| `/audit` | Scoort je AIOS op de Four Cs, op bewijs, met een lijst van de belangrijkste gaten. |
+| `/level-up` | Wekelijks interview dat één automatisatie oplevert (Mindset, Method, Machine). |
+| `/os-audit` | Controleert of routing, indexen en data nog kloppen. |
+| `/link` | Laat je AIOS iets de volgende keer zelf terugvinden. |
+| `/grill-me` | Ondervraagt je over een plan tot niets meer stilzwijgend wordt aangenomen. |
+| `humanizer` | Haalt AI-patronen uit tekst die een ander mens leest. |
+| `.claude/agents/` | Hulpagents met een vaste taak: plannen, mechanisch werk, uitvoering, zwaar denkwerk. |
+| `.claude/hooks/` | Hooks die kleine misstappen opvangen, zoals losse bestanden in de projectroot. |
+| `references/` | Router, stemsjabloon, werkregels en een catalogus van koppelingen per domein. |
+| `connections.md` | Register van elk systeem dat je AIOS bereikt, met status en leesproef. |
+| `decisions/log.md` | Beslissingen met hun reden. |
+| `GROEIEN.md` | Wat je toevoegt naarmate je AIOS groeit, en wat je beter laat. |
 
-Full breakdown in `references/3ms-framework.md`. The `/level-up` skill walks you through all three weekly.
+### Modules
 
-> *The Three Ms of AI™ is a trademark of Nate Herk. © 2026 Nate Herk.*
+Optionele uitbreidingen leven in `modules/`, elk met een eigen README. Ze zijn niet nodig om te starten. De eerste module, `gesprekken`, zet een geëxporteerd WhatsApp-gesprek om naar leesbare bestanden die je AIOS kan doorzoeken.
 
-### The Four Cs — architecture (what you build)
+## Het kader in het kort
 
-| # | Layer | One-liner | "This layer is in place" test |
-|---|---|---|---|
-| 1 | **Context** | Knows your business | Fresh Claude session answers "what does this business do and who works here?" without browsing |
-| 2 | **Connections** | Reaches your stuff | "What's on my calendar tomorrow and what tasks are due?" → live data, no paste |
-| 3 | **Capabilities** | Knows how to do the work | A short phrase triggers a multi-step workflow that produces an artifact |
-| 4 | **Cadence** | Runs without being asked | Laptop closed. A brief lands in the inbox. A teammate messages it and gets a real answer |
+### The Four Cs: wat je bouwt
 
-**Brand line:** Context. Connections. Capabilities. Cadence.
-
-Dependency graph: Context is non-skippable. Connections + Capabilities can build in parallel. Cadence is last — don't automate workflows that don't work manually.
-
----
-
-## What ships — 3 skills
-
-The kit is intentionally lean. Skills here are ideation prompts and thinking tools, not heavy automations. You hack on top of the structure.
-
-| Skill | Type | When to run |
+| Laag | Eén zin | Test |
 |---|---|---|
-| `/onboard` | Setup wizard (one-time) | Day 1, immediately after clone. 7-question interview. Generates Day-1 file set + fills `CLAUDE.md`. |
-| `/audit` | Recurring thinking skill | Day 7, then weekly. Four-Cs gap report. Read-only. Watch the score climb. |
-| `/level-up` | Recurring thinking skill | Day 14, then weekly. 3Ms interview (Mindset → Method → Machine). One run = one shipped artifact. |
+| **Context** | Kent jouw bedrijf | Een verse sessie weet wat je doet en voor wie, zonder iets op te zoeken |
+| **Connections** | Bereikt jouw gegevens | "Wat staat er morgen in mijn agenda?" geeft een echt antwoord, zonder plakwerk |
+| **Capabilities** | Weet hoe het werk gedaan wordt | Een korte zin zet een stappenplan in gang dat iets oplevert |
+| **Cadence** | Draait zonder dat je het vraagt | Je laptop is dicht en er komt toch een overzicht binnen |
 
-`/audit` asks *"is the AIOS built right?"* (form). `/level-up` asks *"what business leverage am I missing?"* (function). They work in series — fix structure first, then capability planning becomes meaningful.
+Context is niet over te slaan. Connections en Capabilities bouw je naast elkaar. Cadence komt als laatste: automatiseer niets wat handmatig nog niet werkt.
 
----
+### The Three Ms: hoe je denkt
 
-## Quick start
+| M | Eén zin |
+|---|---|
+| **Mindset** | Default Shift: in hoeverre kan AI dit overnemen? |
+| **Method** | Vind het knelpunt, kies tussen elimineren, automatiseren en delegeren, breng het proces in kaart, kies een autonomieniveau, koppel aan een getal. |
+| **Machine** | Kleine stappen, test elke stap, rol uit in fasen. Saai is mooi; een vaste werkwijze verslaat een agent. |
 
-1. **Clone the repo** to a working folder on your machine.
-2. **Open it in Claude Code** and run `/onboard`. Answer the 7 questions honestly. Voice samples must be pasted, not described. Takes ~15 minutes. Day-1 file set drops at the end.
-3. **Use it for a week.** Bring real questions. Make real decisions. Log them via `/decision` (or just append to `decisions/log.md`).
-4. **Day 7:** run `/audit`. Read the Four-Cs gap report. Pick one gap to close.
-5. **Day 14:** run `/level-up`. The 3Ms interview surfaces one automation worth building. Build it.
-6. **Week 3+:** weekly `/level-up` ritual. One shipped artifact per week.
+De volledige uitleg staat in `references/3ms-framework.md`, het Engelse origineel van Nate Herk.
 
----
+> *The Three Ms of AI™ en The Four Cs of an AIOS™ zijn handelsmerken van Nate Herk. © 2026 Nate Herk.*
 
-## Repo layout
+## Veilig gebruiken
 
-```
-AIS-OS/
-├── README.md
-├── CLAUDE.md                        ← Your operating manual (filled by /onboard)
-├── EXPANSIONS.md                    ← What to add as you grow
-├── LICENSE
-├── .gitignore
-├── aios-intake.md                   ← Source-of-truth for /onboard. Edit + re-run any time.
-├── connections.md                   ← Registry of every system your AIOS can reach
-├── context/                         ← About you, your business (filled by /onboard)
-├── references/
-│   └── 3ms-framework.md             ← The operator brain
-├── decisions/
-│   └── log.md                       ← Append-only record of what was decided and why
-├── archives/                        ← Old stuff. Don't delete. Move here.
-└── .claude/
-    └── skills/
-        ├── onboard/SKILL.md
-        ├── audit/SKILL.md
-        └── level-up/SKILL.md
-```
+- Sleutels en wachtwoorden komen nooit in de chat, enkel in `.env`. Dat bestand staat in `.gitignore` en gaat nooit mee naar GitHub.
+- Wat naar buiten gaat (mail, bericht, post) maakt je AIOS eerst als draft. Niets gaat weg zonder jouw ja.
+- Elke koppeling start alleen-lezen. Schrijfrechten voeg je later toe, met een ja per actie.
 
-See `EXPANSIONS.md` for what to add as you grow (`projects/`, `templates/`, `scripts/`, `.claude/agents/`, sub-OS folders, etc.).
+## Licentie
 
----
-
-## The bar — a skill ships in AIS-OS only if it passes all 7
-
-This is the rubric for any skill that lands in the kit going forward (or anything you propose as a contribution):
-
-1. Universal (works for any business)
-2. MCP-light (runs with 0-1 MCPs)
-3. Fast value (visible output in <60 sec)
-4. Demoable in 90 sec on screen
-5. Non-overlapping with `/onboard`, `/audit`, `/level-up`, or other shipped skills
-6. AIOS-native (reads/writes your `CLAUDE.md`, context, decisions, or skill folder — not a generic prompt)
-7. Voice-safe (doesn't fake your voice on external content without a draft step)
-
-**Templates vs. skills:** if logic varies by user, it's a template you author via `/level-up`. If only data varies, it could ship as a kit skill — but the bar is high.
-
----
-
-## License + attribution
-
-MIT License. © 2026 Nate Herk.
-
-The Three Ms of AI™ is a trademark of Nate Herk. The framework ships in this repo with attribution. Use freely; don't repackage as your own.
-
-The companion masterclass video walks you through the kit step by step. Link will land here once it ships.
+MIT-licentie, zie [LICENSE](LICENSE) en [NOTICE](NOTICE). De namen The Three Ms of AI™ en The Four Cs of an AIOS™ zijn handelsmerken van Nate Herk.

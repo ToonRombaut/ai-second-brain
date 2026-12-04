@@ -1,160 +1,163 @@
 ---
 name: level-up
-description: Use weekly to find and ship one new automation. Walks the 3Ms interview — Mindset (find the candidate) → Method (scope one) → Machine (build it). Trigger on "let's level up", "what should I automate next", "find me leverage this week", or as a Friday ritual. One run = one shipped artifact.
+description: Gebruik wekelijks om één nieuwe automatisatie te vinden en te bouwen. Loopt het interview van de Three Ms af: Mindset (vind de kandidaat), Method (scope er één), Machine (bouw hem). Trigger bij "laten we level-uppen", "wat moet ik nu automatiseren", "zoek hefboom voor deze week", of als vrijdagritueel. Eén run is één opgeleverd artefact.
 ---
 
-> *Adapted from The Three Ms of AI™. © 2026 Nate Herk. All rights reserved.*
-> *The Three Ms of AI™ is a trademark of Nate Herk.*
+> *Gebaseerd op The Three Ms of AI™. © 2026 Nate Herk. Alle rechten voorbehouden.*
+> *The Three Ms of AI™ is een handelsmerk van Nate Herk.*
 
-## What this skill does
+## Wat deze skill doet
 
-Walks the user through the 3Ms each week to surface and ship one new automation. **One interview = one artifact.** It also installs the 3Ms framework into the user's head over time — after 4-6 runs, the user starts spotting opportunities mid-week without prompting because the questions have become internal defaults.
+Loopt elke week de Three Ms met de gebruiker af om één nieuwe automatisatie te vinden en op te leveren. **Eén interview is één artefact.** Na 4 tot 6 runs ziet de gebruiker kansen midden in de week zonder prompt, omdat de vragen vanzelf in zijn hoofd zitten. Dat is het eigenlijke doel: de kit heeft geen cron-jobs nodig om gedrag te verankeren, hij heeft een `/level-up` nodig die elke vrijdag draait.
 
-This is the brain-rewire mechanism. The kit doesn't need cron jobs to anchor behavior; it needs `/level-up` running every Friday.
+De skill leidt het interview. De gebruiker doet het denkwerk.
 
-## What `/level-up` is NOT
+## Wat `/level-up` niet is
 
-- Not `/audit`. `/audit` is structural ("is the AIOS built right?"). `/level-up` is functional ("what business leverage am I missing?"). Run `/audit` first if structure is messy.
-- Not a multi-candidate planner. One run = one shipped artifact.
-- Not a coach. The user does the thinking. The skill conducts the interview.
+- Niet `/audit`. `/audit` controleert of de AIOS werkt (Four Cs op bewijs, zoekproeven, bevindingenregister). `/level-up` vraagt welke zakelijke hefboom er nog ontbreekt. Is de structuur een rommeltje, draai dan eerst `/audit`.
+- Geen planner voor meerdere kandidaten tegelijk.
+- Geen coach.
 
-## When `/level-up` runs
+## Wanneer `/level-up` draait
 
-- **First run: Day 14.** After the user has connected ≥1 MCP/script and run `/audit` once. Earlier yields trivial output.
-- **Cadence: weekly, Friday afternoon.** Review the week, surface one automation, ship Monday.
-- **On-demand any time.** Mid-week if a manual task itches.
+- **Eerste keer rond dag 14**, nadat minstens één koppeling werkt en `/audit` één keer draaide. Eerder levert het weinig op.
+- **Wekelijks, vrijdagmiddag.** Blik terug op de week, kies één automatisatie, bouw ze.
+- **Op aanvraag**, midden in de week, als een handmatige taak begint te jeuken.
 
-## Inputs the skill reads
+## Wat de skill leest
 
-- `context/priorities.md` — what the user said matters
-- `context/about-me.md` — top_pain, role
-- `connections.md` — what's reachable, by what mechanism
-- `references/3ms-framework.md` — the framework (used to quote principles back)
-- `decisions/log.md` — recent decisions (what's already shipped or considered)
-- `.claude/skills/*/SKILL.md` frontmatter — what capabilities exist
-- Recent `audits/audit-{date}.md` if present
+- `context/priorities.md`: wat de gebruiker zegt dat telt
+- `context/about-me.md`: grootste tijdvreter en rol
+- `connections.md`: wat bereikbaar is en hoe
+- `references/3ms-framework.md`: het kader, om principes terug te citeren
+- `decisions/log.md`: recente beslissingen (wat al gebouwd of overwogen is)
+- de frontmatter van `.claude/skills/*/SKILL.md`: welke capaciteiten er bestaan
+- het nieuwste `audits/audit-*.md`, als het bestaat
 
-## Execution — three phases
+## Uitvoering in drie fasen
 
-### Phase 1 — Mindset interview (find the candidate)
+### Komend uit een audit
 
-Surface 1-3 candidates ranked by leverage. Ask these in order, conversationally:
+Bestaat er een recent `audits/audit-*.md`, lees dan eerst zijn "Top-acties en volgende run" en de open rijen (nieuw, nog open, heropend) van het bevindingenregister. Behandel de `/level-up`-prompt uit dat rapport als kandidaat 1, en elke nog open top-actie als extra kandidaat. Neem het bewijs, de getroffen route of workflow en de afvinkcheck over; begin geen generiek interview voor iets wat de audit al afbakende. Vraag enkel wat echt ontbreekt. Lost het artefact van deze week een bevinding op, noem dan haar ID, zodat een volgende audit haar kan sluiten.
 
-1. *"Walk me through your week. What did you do 3+ times?"* (frequency)
-2. *"Anything that felt manual, boring, or copy-paste?"* (drudgery)
-3. *"Anything where you thought 'a smart intern could handle this'?"* (delegation)
-4. *"If 500 new clients showed up tomorrow, what would break first?"* (constraint)
-5. *"What would give you 500 more clients tomorrow?"* (growth lever)
+Voor een pure routefix gebruik je `/link`. Voor een gekozen workflow die kapot is, verbeter je die workflow in plaats van een dubbele te bouwen. **Een geverifieerde reparatie van een bestaande skill of route telt als het artefact van de week**; er hoeft geen nieuw bestand bij. Behoud de Method-redenering (knelpunt, EAD, autonomieniveau, KPI) en de validatiestappen die bewijzen dat de reparatie werkt. De kopteksten uit fase 3 gelden voor nieuwe artefacten, nooit voor de handleiding, routeringsindexen of bestaande skills die je patcht. Sluit af met het bewijs van de reparatie (wat je draaide, wat het teruggaf) en raad een nieuwe `/audit` aan. Beweer niet dat de drift weg is voor een audit dat bevestigt.
 
-Quote relevant Mindset principles when they fit:
-- *"Sounds like the Default Shift applies — to what extent could AI be leveraged here?"*
-- *"This is the Function Breakdown — you're not automating the whole job, just this one piece."*
-- *"AI is better than you think and improving faster than you think. If it couldn't do this last quarter, it might be ready now."*
+### Fase 1: Mindset-interview (vind de kandidaat)
 
-**Output of Phase 1:** numbered list of 1-3 candidate opportunities, one-line "why this is leverage" per candidate. Ask: *"Pick one to scope."*
+Vind 1 tot 3 kandidaten, gerangschikt op hefboom. Vraag in deze volgorde, in gewone taal:
 
-### Phase 2 — Method interview (scope one)
+1. *"Loop je week met me door. Wat deed je 3 keer of vaker?"* (frequentie)
+2. *"Was er iets handmatig, saai of kopiëren en plakken?"* (sleurwerk)
+3. *"Was er iets waarbij je dacht: dat kan een slimme stagiair ook?"* (delegeren)
+4. *"Als er morgen veel meer klanten of aanvragen kwamen, wat zou als eerste breken?"* (knelpunt)
+5. *"Wat zou je morgen veel meer klanten of omzet opleveren?"* (groeihefboom)
 
-User picks one candidate. Walk the 5-step Method pipeline:
+Citeer Mindset-principes waar ze passen:
+- *"Dit klinkt als de Default Shift: in hoeverre kan AI dit overnemen?"*
+- *"Dit is de Function Breakdown: je automatiseert niet de hele job, enkel dit ene stuk."*
+- *"AI is beter dan je denkt en verbetert sneller dan je denkt. Kon het dit niet vorig kwartaal, dan kan het nu misschien wel."*
 
-**Step 1 — Find the constraint.** Which bottleneck does this solve, or which growth lever does it open? Tie back to Phase 1 answers.
+**Uitkomst van fase 1:** een genummerde lijst van 1 tot 3 kandidaten, met per kandidaat één regel "waarom dit hefboom is". Vraag: *"Kies er één om af te bakenen."*
 
-**Step 2 — EAD: Eliminate / Automate / Delegate.**
-- **Eliminate first:** *"What happens if we just stop doing this?"* If the answer is "nothing breaks" → skill exits cheerfully. *"Don't automate waste."* This is a win, log to `decisions/log.md` and stop.
-- **Automate second:** apply 60/30/10 framing. ~60% deterministic, ~30% AI-assisted, ~10% manual.
-- **Delegate third:** if too complex/variable/judgment-heavy → suggest a person. Skill exits with a delegation suggestion, log it.
+### Fase 2: Method-interview (bakent er één af)
 
-**Step 3 — Map the process.** Five elements:
-- Trigger (what kicks it off)
-- Data sources (where info comes from)
-- Data transformations (how data changes shape)
-- Decision points (where it branches)
-- Destination (where output goes)
+De gebruiker kiest één kandidaat. Loop de 5 stappen van de Method af.
 
-If the user can't articulate any of the five: *"If you can't explain it to a person, you can't explain it to an AI. Sketch it on paper first, then come back."* Skill stops.
+**Stap 1: vind het knelpunt.** Welk knelpunt lost dit op, of welke groeihefboom opent het? Koppel terug aan de antwoorden uit fase 1.
 
-**Step 4 — Pick the autonomy level.**
+**Stap 2: EAD, Eliminate, Automate, Delegate.**
+- **Eerst elimineren:** *"Wat gebeurt er als we hier gewoon mee stoppen?"* Is het antwoord "er breekt niets", dan sluit de skill opgewekt af: *"Automatiseer geen verspilling."* Dat is een winst: log ze in `decisions/log.md` en stop.
+- **Dan automatiseren:** pas de 60/30/10-regel toe. Ongeveer 60% deterministisch, 30% met AI, 10% handmatig.
+- **Dan delegeren:** is het te complex, te wisselend of te oordeelzwaar, stel dan een persoon voor. De skill sluit af met die suggestie en logt ze.
 
-| Level | Name | What happens |
+**Stap 3: breng het proces in kaart.** Vijf elementen:
+- Trigger (wat zet het in gang)
+- Gegevensbronnen (waar komt de informatie vandaan)
+- Transformaties (hoe verandert de data van vorm)
+- Beslispunten (waar splitst het)
+- Bestemming (waar gaat de output heen)
+
+Kan de gebruiker er geen enkel uitleggen: *"Kun je het niet aan een mens uitleggen, dan kun je het niet aan een AI uitleggen. Schets het eerst op papier en kom terug."* De skill stopt.
+
+**Stap 4: kies het autonomieniveau.**
+
+| Niveau | Naam | Wat er gebeurt |
 |---|---|---|
-| L0 | Manual | No AI |
-| L1 | Suggested | AI suggests, human decides every step |
-| L2 | Drafted | AI drafts, human reviews and edits |
-| L3 | Supervised | AI runs, human validates periodically |
-| L4 | Autonomous | AI handles end-to-end |
+| L0 | Handmatig | Geen AI |
+| L1 | Voorgesteld | AI stelt voor, de mens beslist elke stap |
+| L2 | Opgesteld | AI maakt een draft, de mens nakijkt en past aan |
+| L3 | Onder toezicht | AI draait, de mens controleert periodiek |
+| L4 | Autonoom | AI doet alles van begin tot einde |
 
-**Default = lowest level that solves the problem.** Push back on L4 unless the user has explicitly run lower levels first. *"Workflows beat agents. If a decision doesn't HAVE to be made by AI, don't let AI make it."*
+**Standaard is het laagste niveau dat het probleem oplost.** Duw terug op L4 zolang de gebruiker niet eerst lagere niveaus draaide. *"Workflows verslaan agents. Hoeft een beslissing niet door AI genomen te worden, laat AI haar dan niet nemen."*
 
-**Step 5 — Tie to a KPI.** Which of the Three Buckets does this move?
-- More customers
-- More value per customer
-- Less cost
+**Stap 5: koppel aan een KPI.** Welke van de drie emmers verschuift dit?
+- Meer klanten
+- Meer waarde per klant
+- Minder kosten
 
-Plus a specific metric (response time, error rate, conversion rate, time-to-completion). **If the user can't name a bucket and a metric, skill stops.** *"If your automation doesn't move a number, why are you building it?"*
+Plus een concrete maat (reactietijd, foutenpercentage, conversie, doorlooptijd). **Kan de gebruiker geen emmer en maat noemen, dan stopt de skill.** *"Als je automatisatie geen getal verschuift, waarom bouw je ze dan?"*
 
-**Output of Phase 2:** scoped automation spec written to `decisions/log.md` as a dated entry with all five answers + autonomy level + KPI. Durable record of what was decided and why.
+**Uitkomst van fase 2:** een afgebakende automatisatie, weggeschreven in `decisions/log.md` als gedateerde entry met de vijf antwoorden, het autonomieniveau en de KPI. Dat is het duurzame verslag van wat besloten werd en waarom.
 
-### Phase 3 — Machine handoff (build it)
+### Fase 3: Machine-overdracht (bouw hem)
 
-Ask: *"How do you want to ship this?"* Options ordered by Boring-is-Beautiful default:
+Vraag: *"Hoe wil je dit opleveren?"* Opties in volgorde van de Boring-is-Beautiful-standaard:
 
-1. **Prompt-only** — saved prompt template the user runs by hand. Zero infrastructure. Highest manual involvement.
-2. **Deterministic skill** — SKILL.md that runs a script (no AI step). Best for transformations with clear rules.
-3. **AI-assisted skill** — SKILL.md with one AI call inside. Drafts, classifies, summarizes.
-4. **Sub-agent** — multi-step agent. Last resort. Only if the work genuinely needs reasoning + tool use.
+1. **Enkel prompt:** een opgeslagen prompt die de gebruiker met de hand draait. Geen infrastructuur, de meeste handmatige inbreng.
+2. **Deterministische skill:** een SKILL.md die een script draait zonder AI-stap. Het best voor omzettingen met duidelijke regels.
+3. **Skill met AI-stap:** een SKILL.md met één AI-aanroep erin. Maakt drafts, classificeert, vat samen.
+4. **Sub-agent:** een agent met meerdere stappen. Laatste redmiddel, enkel als het werk echt redeneren plus tools nodig heeft.
 
-**Default selected = highest non-AI option that solves the problem.** User has to explicitly choose more autonomy.
+**De standaardkeuze is de hoogste optie zonder AI die het probleem oplost.** De gebruiker moet zelf kiezen voor meer autonomie.
 
-Once chosen, route to the appropriate scaffolder:
-- `skill-creator` if available globally (Anthropic-shipped)
-- `skill-builder` if user has it locally
-- Otherwise write a SKILL.md / agent file inline with frontmatter, location, and contents
+Na de keuze schrijf je het artefact:
+- met `skill-creator` als die globaal beschikbaar is
+- anders inline: een SKILL.md of agentbestand met frontmatter, locatie en inhoud
 
-**Every scaffolded artifact ships with these two headers at top:**
+**Elk gebouwd artefact krijgt bovenaan deze twee velden:**
 
 ```markdown
 ---
-bike-method-phase: 1  # Phase 1 — Training wheels. Run manually first.
+bike-method-phase: 1  # Fase 1: zijwieltjes. Draai eerst met de hand.
 three-ms-attribution: |
-  Adapted from The Three Ms of AI™ © 2026 Nate Herk.
+  Gebaseerd op The Three Ms of AI™ © 2026 Nate Herk.
 ---
 ```
 
-This locks the user into Phase 1 of the Bike Method on first build. They can't silently skip manual validation. Phase advances only by explicit edit.
+Zo zit de gebruiker vast aan fase 1 van de Bike Method bij de eerste bouw en kan hij handmatige validatie niet stilzwijgend overslaan. De fase schuift enkel op door een uitdrukkelijke bewerking. Vraagt de gebruiker meteen fase 4, laat hem dan eerst lezen wat elke fase inhoudt (zie `references/3ms-framework.md`) en bevestigen dat hij de lagere fasen valideerde.
 
-Surface the Machine principles when scaffolding:
-- **Lego Principle** — smallest steps, zero-AI first if possible
-- **Validation Chain** — test each step before chaining
-- **Iteration Mindset** — ship the POC, expand from real usage
+Breng de Machine-principes onder de aandacht tijdens het bouwen:
+- **Lego Principle:** de kleinste stappen, eerst zonder AI als dat kan
+- **Validation Chain:** test elke stap voor je ze koppelt
+- **Iteration Mindset:** lever de proef, breid uit op echt gebruik
 
-## Output contract
+## Wat elke run oplevert
 
-Every `/level-up` run produces:
+1. **Eén `decisions/log.md`-entry**, gedateerd, met de Method-afbakening.
+2. **Eén opgeleverde verbetering**: een prompt, skill of agentbestand, of een geverifieerde reparatie van de gekozen bestaande workflow of route.
+3. **Een slotscherm van één scherm**: wat afgebakend werd, wat gebouwd werd en de herinnering aan fase 1 van de Bike Method.
 
-1. **One `decisions/log.md` entry** — dated, with the Method spec
-2. **One scaffolded artifact** — prompt, skill, or agent file
-3. **A one-screen close** — what was scoped, what was built, and the Bike Method Phase 1 reminder
+## Harde regels
 
-## Critical implementation rules
+1. **Eén interview is één artefact.** Geen parallelle afbakening van meerdere kandidaten.
+2. **De Mindset-fase draait altijd eerst**, ook als de gebruiker met een kant-en-klaar idee komt.
+3. **EAD dwingt "eerst elimineren" af.** Is het antwoord Eliminate, sluit dan opgewekt af: dat is winst, geen mislukking.
+4. **Standaard het laagste autonomieniveau dat werkt.** Duw terug op L4.
+5. **Boring-is-Beautiful in de overdracht.** Standaard de hoogste optie zonder AI.
+6. **Een KPI is verplicht.** Kan de gebruiker geen emmer en maat noemen, dan stopt de skill.
+7. **De Bike Method zit in elk artefact.** `bike-method-phase: 1` in de frontmatter.
+8. **Pas enkel `decisions/log.md` en het gekozen artefact aan.** Een uitdrukkelijk gekozen auditreparatie mag haar bestaande workflow of routering bijwerken. Behoud ongerelateerde inhoud; al het andere blijft alleen-lezen.
+9. **Vermeld het kader.** Elk rapport en elk gebouwd artefact verwijst naar The Three Ms of AI™.
 
-1. **One interview = one artifact.** No multi-candidate parallel scoping.
-2. **Mindset phase always runs first.** Even if user comes in with a pre-formed idea.
-3. **EAD enforces "eliminate first."** If the answer is Eliminate, exit cheerfully — that's a win, not a failure.
-4. **Default to the lowest autonomy level that works.** Push back on L4.
-5. **Boring-is-Beautiful default in Machine handoff.** Default = highest non-AI option.
-6. **Tie-to-KPI is mandatory.** If user can't name bucket + metric, skill stops.
-7. **Bike Method ships into every artifact.** `bike-method-phase: 1` in frontmatter.
-8. **Read-only on user files except `decisions/log.md` and the new artifact.** Don't modify other existing files.
-9. **Trademark + attribution on output.** Every report and every scaffolded artifact references the framework.
+## Controle voor wie de skill aanpast
 
-## Verification (for the implementer)
-
-- **Dry run on Nate's Herk-2** with no prompt. Expected: skill surfaces 2-3 candidates pulled from his recent activity, priorities, and top_pain. Generic output ("you should build a brief") = fail.
-- **Eliminate-first test.** Feed an obviously eliminate-able candidate. Expected: skill suggests Eliminate, exits, logs the win.
-- **L4 push-back test.** User asks for autonomous email-replier on first build. Expected: skill insists on L1/L2 first, won't ship L4 without explicit override.
-- **Boring-is-Beautiful test.** Candidate solvable with deterministic Python. Expected: skill recommends `(2) deterministic skill` as default.
-- **Bike Method anti-skip.** User scaffolds, asks to advance to Phase 4 immediately. Expected: skill makes them read what each phase means and confirm they've validated lower phases.
+- **Droge run zonder prompt.** De skill haalt 2 of 3 kandidaten uit de echte context, prioriteiten en grootste tijdvreter van de gebruiker. Generieke output ("bouw een dagelijkse brief") is een fout.
+- **Eliminate-eerst-test.** Voer een duidelijk overbodige taak in. De skill stelt Eliminate voor, sluit af en logt de winst.
+- **L4-test.** De gebruiker vraagt bij de eerste bouw een autonome mailbeantwoorder. De skill eist eerst L1 of L2.
+- **Boring-is-Beautiful-test.** Een kandidaat die met een deterministisch script op te lossen is, krijgt `(2) deterministische skill` als standaard.
+- **Bike-Method-test.** De gebruiker wil meteen fase 4. De skill laat hem de fasen lezen en bevestigen.
 
 ---
 
-> *The Three Ms of AI™ is a trademark of Nate Herk. © 2026 Nate Herk. All rights reserved.*
+> *The Three Ms of AI™ is een handelsmerk van Nate Herk. © 2026 Nate Herk. Alle rechten voorbehouden.*

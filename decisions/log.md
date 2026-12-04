@@ -1,21 +1,21 @@
-# Decisions Log
+# Beslissingenlogboek
 
-Append-only record of meaningful decisions and why they were made. `/level-up` Phase 2 (Method interview) writes scoped automation specs here. You can also append manually whenever you decide something worth remembering.
+Een logboek van belangrijke beslissingen en hun reden, waar je alleen aan toevoegt. `/level-up` schrijft er de afgebakende automatisaties in. Je kunt zelf toevoegen wanneer iets de moeite waard is om te onthouden. Wat de zaak zelf raakt (aanbod, prijzen, tooling, werkwijze) hoort hier thuis.
 
-**Format per entry:**
+**Formaat per entry:**
 
 ```
-## YYYY-MM-DD — Short title
+## JJJJ-MM-DD: korte titel
 
-**Decision:** what was decided.
+**Beslissing:** wat er besloten is.
 
-**Why:** the reasoning, constraints, and what would change your mind.
+**Waarom:** de redenering, de randvoorwaarden en wat je van gedachten zou doen veranderen.
 
-**Alternatives considered:** what else was on the table.
+**Alternatieven:** wat er nog op tafel lag.
 
-**Owner:** who's accountable.
+**Eigenaar:** wie ervoor verantwoordelijk is.
 ```
 
-Keep it terse. Future-you will thank present-you for capturing the *why*, not just the *what*.
+Hou het kort. Je toekomstige zelf is dankbaar voor het *waarom*, niet enkel voor het *wat*.
 
 ---

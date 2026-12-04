@@ -1,85 +1,107 @@
-# AIS-OS Intake
+# AIOS-intake
 
-This is the source-of-truth file for your AIOS. Fill it in by typing, voice-pasting (Wispr Flow / OS dictation), or running `/onboard` for a guided conversation. Whichever mode, this file is what `/onboard` reads to scaffold your Day-1 setup.
+Dit is de bron van waarheid voor je AIOS. Vul het in door te typen, te dicteren of door `/onboard` te draaien voor een begeleid gesprek. Hoe dan ook leest `/onboard` dit bestand om je eerste bestanden te bouwen.
 
-**Hard cap: 7 questions.** Each answerable in under 60 seconds. Don't overthink — you can edit and re-run `/onboard` any time.
-
----
-
-## Q1 — Who are you, what do you sell, who do you sell it to?
-
-Identity, offer, ICP. One paragraph each is fine.
-
-```
-[Your answer here]
-```
+**Harde grens: 7 vragen.** Elk antwoord kost minder dan een minuut. Denk er niet te lang over na: je kunt dit bestand altijd aanpassen en `/onboard` opnieuw draaien.
 
 ---
 
-## Q2 — Paste 1-2 things you've written recently. Don't edit them.
+## Vraag 1: wie ben je, wat verkoop of doe je, voor wie?
 
-An email, a LinkedIn post, a DM, a doc — anything that sounds like you when you're not trying. **Paste verbatim.** Do not type these mid-conversation with Claude — chat-shaped samples are worse than no samples (voice contamination).
-
-```
-[Sample 1 — paste raw]
-```
+Identiteit, aanbod, doelgroep. Een alinea per onderdeel volstaat. Noteer ook in welk land en welke tijdzone je werkt.
 
 ```
-[Sample 2 — paste raw]
+[Jouw antwoord]
 ```
 
 ---
 
-## Q3 — What are your 2-3 biggest priorities for the next 90 days?
+## Vraag 2: geef 1 of 2 dingen die je recent schreef
 
-Quarterly priorities. Not yearly aspirations. Things that, if not done by July, would make you say "I wasted Q2."
-
-```
-1. [Priority 1]
-2. [Priority 2]
-3. [Priority 3]
-```
-
----
-
-## Q4 — Where does revenue actually land, and where is it tracked?
-
-Multiple answers OK. Stripe? Skool? GoHighLevel? QuickBooks? A spreadsheet?
+Een mail, een bericht, een post, een document: alles wat klinkt zoals jij wanneer je er niet bij nadenkt. Geef ze als bestand (noteer het pad) of plak ze hieronder. Laat ze ongewijzigd, want een opgepoetste tekst leert je AIOS een register dat jij niet gebruikt.
 
 ```
-[Your answer here]
+[Voorbeeld 1]
+```
+
+```
+[Voorbeeld 2]
 ```
 
 ---
 
-## Q5 — Where do you talk to customers, your team, and the outside world day-to-day?
+## Vraag 3: wat zijn je 2 of 3 grootste prioriteiten voor de komende 90 dagen?
 
-Email (which one — Gmail / Outlook)? Slack? Teams? DMs (Skool / Discord / iMessage)? Phone?
-
-```
-[Your answer here]
-```
-
----
-
-## Q6 — Where do meeting recordings, notes, and important docs live?
-
-Granola? Otter? Fireflies? Google Drive? Notion? Dropbox? A folder on your desktop you keep meaning to organize?
+Geen jaarambities, maar dingen waarvan je over drie maanden zou zeggen "dit moest af". Noem een getal, een deadline of een oplevering.
 
 ```
-[Your answer here]
+1. [Prioriteit 1]
+2. [Prioriteit 2]
+3. [Prioriteit 3]
 ```
 
 ---
 
-## Q7 — What's the one task that eats your week, and where do you currently track work?
+## Vraag 4: waar komt je omzet binnen en waar wordt ze bijgehouden?
 
-The single biggest time-suck or recurring drudgery. Plus where tasks/projects live (ClickUp / Asana / Linear / Notion / a notebook).
+Meerdere antwoorden mogen. Opties staan in `references/connecties/omzet.md`: Billit, Teamleader, Exact Online, Yuki, Odoo, Stripe, een export, iets anders of geen.
 
 ```
-[Your answer here]
+[Jouw antwoord]
 ```
 
 ---
 
-When this file is filled, run `/onboard` (or re-run it) and the wizard will scaffold your Day-1 file set: `context/`, `references/voice.md`, populated `connections.md`, and a filled `CLAUDE.md`.
+## Vraag 5: waar praat je dagelijks met klanten, je team en de buitenwereld, en wat mag nooit zonder jouw ja naar buiten?
+
+Mail (Gmail, Microsoft 365 of Outlook, IMAP), agenda (volgt meestal uit je mail) en chat (WhatsApp, Slack, Teams). Opties staan in `references/connecties/`. Noem daarna wat nooit zonder jouw ja naar buiten mag: offertes, prijzen, berichten aan bepaalde mensen, publicaties.
+
+```
+[Jouw antwoord]
+```
+
+### Nooit zonder ja
+
+```
+[Wat mag nooit zonder jouw ja naar buiten?]
+```
+
+---
+
+## Vraag 6: waar staan je meetingopnames, notities en belangrijke documenten?
+
+Meetings: Fireflies, Leexi, Fathom, Teams, Zoom, een notitie-app, of geen. Documenten: Google Drive, OneDrive of SharePoint, een lokale map.
+
+```
+[Jouw antwoord]
+```
+
+---
+
+## Vraag 7: welke ene taak vreet je week op, en waar houd je je werk bij?
+
+De grootste tijdvreter of terugkerend sleurwerk, plus de plek waar je taken en projecten bijhoudt (Asana, Trello, Notion, Todoist, Planner, een notitieboek, geen).
+
+```
+[Jouw antwoord]
+```
+
+---
+
+## Domeintabel
+
+`/onboard` vult deze tabel in op basis van vraag 4 tot 7 en gebruikt ze voor `connections.md`. Je mag ze zelf invullen.
+
+| Domein | Tool | Opmerking |
+|---|---|---|
+| Omzet | | |
+| Mail | | |
+| Agenda | | |
+| Chat | | |
+| Taken | | |
+| Meetings | | |
+| Documenten | | |
+
+---
+
+Is dit bestand ingevuld, draai dan `/onboard` (of draai het opnieuw). De wizard bouwt `context/`, `references/voice.md`, `connections.md` en het bovenste deel van `CLAUDE.md`, en helpt je daarna één tool te koppelen.

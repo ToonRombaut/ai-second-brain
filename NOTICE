@@ -1,0 +1,54 @@
+NOTICE
+
+Deze AIOS-starterkit combineert werk uit meerdere bronnen. Hieronder staat per bron wat is overgenomen of aangepast en onder welke licentie.
+
+
+1. AIS-OS van Nate Herk
+
+Deze kit bouwt voort op AIS-OS, de starterkit van Nate Herk.
+Licentie: MIT, Copyright (c) 2026 Nate Herk. De volledige tekst staat in LICENSE.
+
+Overgenomen of aangepast naar het Nederlands:
+- het kader met The Four Cs (Context, Connections, Capabilities, Cadence) en The Three Ms (Mindset, Method, Machine)
+- references/3ms-framework.md (ongewijzigd, Engelstalig origineel)
+- de skills /onboard, /audit en /level-up, die hier herschreven en uitgebreid zijn
+- de opzet van GROEIEN.md (naar EXPANSIONS.md) en van de mappen- en bestandsstructuur
+
+Handelsmerken: The Three Ms of AI(TM) en The Four Cs of an AIOS(TM) zijn handelsmerken van Nate Herk. De MIT-licentie geeft geen recht op die namen. Ze worden in deze kit gebruikt met vermelding van de eigenaar.
+
+
+2. humanizer
+
+De skill .claude/skills/humanizer/SKILL.md is gebaseerd op de humanizer-skill van Siqi Chen (https://github.com/blader/humanizer), uitgebracht onder de MIT-licentie. Deze kopie is aangepast, onder meer met Nederlandstalige patronen, en wijkt daardoor af van de oorspronkelijke versie. De patronen zelf komen uit "Signs of AI writing" van Wikipedia (WikiProject AI Cleanup).
+
+MIT License
+
+Copyright (c) 2025 Siqi Chen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+3. grill-me
+
+De skill .claude/skills/grill-me/SKILL.md volgt de ondervragingsmethode van de `grilling`-skill van Matt Pocock (https://github.com/mattpocock/skills, MIT, Copyright (c) 2026 Matt Pocock) en de checkpoint-variant van Eric Tech (https://github.com/EricTechPro/grill-me-checkpoint, MIT, Copyright (c) 2026 Eric Tech). De tekst in deze kit is zelf geschreven; de methode en het idee komen van hen.
+
+
+4. Overige onderdelen
+
+De Nederlandstalige uitbreiding (de aangepaste skills, de referenties, de teksten in de root en de modules) valt onder dezelfde MIT-licentie, zie LICENSE.
